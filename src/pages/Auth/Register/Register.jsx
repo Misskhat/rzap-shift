@@ -14,7 +14,6 @@ const Register = () => {
     console.log(data);
     data.email = "";
     data.password = "";
-    
   };
 
   return (
