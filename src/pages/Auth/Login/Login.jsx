@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router";
 
-//TODO: create the page and use react hook form.
+//TODO: Use react hookform and implement validation.
 
 const Login = () => {
   return (

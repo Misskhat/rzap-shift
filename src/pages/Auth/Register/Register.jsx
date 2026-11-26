@@ -1,7 +1,22 @@
-import React from "react";
+import { useForm } from "react-hook-form";
 import { Link } from "react-router";
 
+//TODO: Use react hookform and implement validation.
+
 const Register = () => {
+  const {
+    register,
+    formState: { errors },
+    handleSubmit,
+  } = useForm();
+
+  const handleRegistration = (data) => {
+    console.log(data);
+    data.email = "";
+    data.password = "";
+    
+  };
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-white p-4">
       <div className="w-full bg-white">
@@ -12,17 +27,20 @@ const Register = () => {
         <p className="text-gray-700 mb-8 text-[15px]">Register with ZapShift</p>
 
         {/* Form */}
-        <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+        <form className="space-y-5" onSubmit={handleSubmit(handleRegistration)}>
           {/* Email Field */}
           <div>
             <label className="block text-sm font-semibold text-gray-900 mb-2">
               Email
             </label>
             <input
-              type="email"
+              {...register("email", { required: true })}
               placeholder="Email"
               className="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#C6E86C] focus:border-transparent transition-all"
             />
+            {errors.email?.type === "required" && (
+              <p className="text-red-500">Email id is required.</p>
+            )}
           </div>
 
           {/* Password Field */}
@@ -31,10 +49,16 @@ const Register = () => {
               Password
             </label>
             <input
-              type="password"
+              {...register("password", { required: true, minLength: 6 })}
               placeholder="Password"
               className="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#C6E86C] focus:border-transparent transition-all"
             />
+            {errors.password?.type === "required" && (
+              <p className="text-red-500">Password is required.</p>
+            )}
+            {errors.password?.type === "minLength" && (
+              <p className="text-red-500">Password must be 6 digit.</p>
+            )}
           </div>
 
           {/* Forgot Password */}
