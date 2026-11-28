@@ -1,9 +1,11 @@
 import { useForm } from "react-hook-form";
 import { Link } from "react-router";
+import useAuth from "../../../hooks/useAuth";
 
 //TODO: Use react hookform and implement validation.
 
 const Register = () => {
+  const { registerUser } = useAuth();
   const {
     register,
     formState: { errors },
@@ -11,9 +13,15 @@ const Register = () => {
   } = useForm();
 
   const handleRegistration = (data) => {
-    console.log(data);
-    data.email = "";
-    data.password = "";
+    const { email, password } = data;
+    console.log("Registration form", email, password);
+    registerUser(email, password)
+      .then((result) => {
+        console.log(result);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
   };
 
   return (
@@ -33,6 +41,7 @@ const Register = () => {
               Email
             </label>
             <input
+              type="email"
               {...register("email", { required: true })}
               placeholder="Email"
               className="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#C6E86C] focus:border-transparent transition-all"
@@ -48,6 +57,7 @@ const Register = () => {
               Password
             </label>
             <input
+              type="password"
               {...register("password", { required: true, minLength: 6 })}
               placeholder="Password"
               className="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#C6E86C] focus:border-transparent transition-all"

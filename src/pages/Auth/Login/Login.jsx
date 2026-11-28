@@ -1,9 +1,26 @@
-import React from "react";
 import { Link } from "react-router";
-
-//TODO: Use react hookform and implement validation.
+import useAuth from "../../../hooks/useAuth";
+import { useForm } from "react-hook-form";
 
 const Login = () => {
+  const { signInUser } = useAuth();
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+  } = useForm();
+
+  const handleLogin = (data) => {
+    const { email, password } = data;
+    signInUser(email, password)
+      .then((result) => {
+        console.log(result);
+      })
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-white p-4">
       <div className="w-full bg-white">
@@ -14,7 +31,7 @@ const Login = () => {
         <p className="text-gray-700 mb-8 text-[15px]">Login with ZapShift</p>
 
         {/* Form */}
-        <form className="space-y-5" onSubmit={(e) => e.preventDefault()}>
+        <form className="space-y-5" onSubmit={handleSubmit(handleLogin)}>
           {/* Email Field */}
           <div>
             <label className="block text-sm font-semibold text-gray-900 mb-2">
@@ -22,9 +39,13 @@ const Login = () => {
             </label>
             <input
               type="email"
+              {...register("email", { required: true })}
               placeholder="Email"
               className="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#C6E86C] focus:border-transparent transition-all"
             />
+            {errors.email?.type === "required" && (
+              <p className="text-red-500">Email Id is required.</p>
+            )}
           </div>
 
           {/* Password Field */}
@@ -34,9 +55,18 @@ const Login = () => {
             </label>
             <input
               type="password"
+              {...register("password", { required: true, minLength: 6 })}
               placeholder="Password"
               className="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#C6E86C] focus:border-transparent transition-all"
             />
+            {errors.password?.type === "required" && (
+              <p className="text-red-500">Password is required.</p>
+            )}
+            {errors.password?.type === "minLength" && (
+              <p className="text-red-500">
+                Password must be at least 6 characters long.
+              </p>
+            )}
           </div>
 
           {/* Forgot Password */}
