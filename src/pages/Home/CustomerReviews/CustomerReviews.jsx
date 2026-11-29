@@ -10,7 +10,7 @@ const reviewsPromise = fetch("/reviews.json").then((res) => res.json());
 
 const CustomerReviews = () => {
   const reviews = use(reviewsPromise);
-  console.log(reviews);
+  // console.log(reviews);
   return (
     <div className="my-20">
       <div className="flex items-center justify-center py-6">

@@ -1,7 +1,18 @@
 import { Link, NavLink } from "react-router";
 import Logo from "../../../components/shared/Logo";
+import useAuth from "../../../hooks/useAuth";
 
 const Navbar = () => {
+  const { user, logOut } = useAuth();
+
+  const handleSignOut = () => {
+    logOut()
+      .then()
+      .catch((error) => {
+        console.log(error);
+      });
+  };
+
   const list = (
     <>
       <NavLink
@@ -109,12 +120,25 @@ const Navbar = () => {
           <ul className="flex gap-2">{list}</ul>
         </div>
         <div className="navbar-end gap-2">
-          <Link to={"/login"} className="btn btn-xs sm:btn-sm md:btn-md ">
-            Sign In
-          </Link>
-          <button className="btn bg-primary btn-xs sm:btn-sm md:btn-md">
+          {user ? (
+            <Link
+              onClick={handleSignOut}
+              className="btn btn-xs sm:btn-sm md:btn-md "
+            >
+              Sign Out
+            </Link>
+          ) : (
+            <Link to={"/login"} className="btn btn-xs sm:btn-sm md:btn-md ">
+              Sign In
+            </Link>
+          )}
+
+          <Link
+            to={"/be-a-rider"}
+            className="btn bg-primary btn-xs sm:btn-sm md:btn-md"
+          >
             Be a rider
-          </button>
+          </Link>
         </div>
       </div>
     </div>
