@@ -2,11 +2,12 @@ import { useForm } from "react-hook-form";
 import { Link } from "react-router";
 import useAuth from "../../../hooks/useAuth";
 import SignInWithGoogle from "../SignInWithGoogle/SignInWithGoogle";
+import axios from "axios";
 
 //TODO: Use react hookform and implement validation.
 
 const Register = () => {
-  const { registerUser } = useAuth();
+  const { registerUser, updateUser } = useAuth();
   const {
     register,
     formState: { errors },
@@ -14,14 +15,39 @@ const Register = () => {
   } = useForm();
 
   const handleRegistration = (data) => {
-    const { email, password } = data;
-    console.log("Registration form", email, password);
+    const { name, photo, email, password } = data;
+
+    //collect the image from file.
+    const imageFile = photo[0];
+
+    // new user register
     registerUser(email, password)
       .then((result) => {
         console.log(result);
+
+        // make the image in form data for post.
+        const formData = new FormData();
+        formData.append("image", imageFile);
+
+        // image api url setup
+        const image_api_url = `https://api.imgbb.com/1/upload?key=${import.meta.env.VITE_image_host_key}`;
+
+        // post the image and update user
+        axios.post(image_api_url, formData).then((res) => {
+          console.log("After image upload", res.data.data.url);
+          const profile = {
+            displayName: name,
+            photoURL: res.data.data.url,
+          };
+          updateUser(profile)
+            .then(() => {
+              console.log("User update successfully.");
+            })
+            .catch((error) => console.log("error from update user: ", error));
+        });
       })
       .catch((error) => {
-        console.log(error);
+        console.log("error from register: ", error);
       });
   };
 
@@ -36,6 +62,34 @@ const Register = () => {
 
         {/* Form */}
         <form className="space-y-5" onSubmit={handleSubmit(handleRegistration)}>
+          {/* Name Field */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-900 mb-2">
+              Name
+            </label>
+            <input
+              type="text"
+              {...register("name", { required: true })}
+              placeholder="Your Name (Exm: Mishkat Hossain)"
+              className="w-full px-4 py-3 rounded-lg border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#C6E86C] focus:border-transparent transition-all"
+            />
+            {errors.name?.type === "required" && (
+              <p className="text-red-500">Name id is required.</p>
+            )}
+          </div>
+
+          {/* Photo Field */}
+          <div>
+            <label className="block text-sm font-semibold text-gray-900 mb-2">
+              Photo
+            </label>
+            <input
+              type="file"
+              {...register("photo")}
+              className="file-input w-full rounded-lg border border-gray-300 text-gray-900 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#C6E86C] focus:border-transparent transition-all"
+            />
+          </div>
+
           {/* Email Field */}
           <div>
             <label className="block text-sm font-semibold text-gray-900 mb-2">
