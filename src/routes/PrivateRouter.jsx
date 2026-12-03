@@ -6,12 +6,13 @@ import { Navigate, useLocation } from "react-router";
 const PrivateRouter = ({ children }) => {
   const [animationData, SetAnimationData] = useState("");
   const location = useLocation();
+  console.log(location);
 
   useEffect(() => {
     fetch("/loading.json")
       .then((res) => res.json())
       .then((data) => {
-        console.log(data);
+        // console.log(data);
         SetAnimationData(data);
       })
       .catch((error) => console.log(error));
@@ -30,10 +31,12 @@ const PrivateRouter = ({ children }) => {
     );
   }
 
-  if (user) {
-    return children;
+  if (!user) {
+    return (
+      <Navigate to={"/login"} state={location.pathname} replace></Navigate>
+    );
   }
-  return <Navigate to={"/login"} state={{ from: location }} replace></Navigate>;
+  return children;
 };
 
 export default PrivateRouter;

@@ -9,6 +9,7 @@ import AboutUs from "../pages/AboutUs/AboutUs";
 import AuthLayout from "../layouts/AuthLayout";
 import Login from "../pages/Auth/Login/Login";
 import Register from "../pages/Auth/Register/Register";
+import PrivateRouter from "./PrivateRouter";
 
 export const router = createBrowserRouter([
   {
@@ -37,7 +38,11 @@ export const router = createBrowserRouter([
       },
       {
         path: "be-a-rider",
-        element: <BeArider />,
+        element: (
+          <PrivateRouter>
+            <BeArider />
+          </PrivateRouter>
+        ),
       },
     ],
   },

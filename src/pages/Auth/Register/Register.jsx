@@ -1,10 +1,8 @@
 import { useForm } from "react-hook-form";
-import { Link } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import useAuth from "../../../hooks/useAuth";
 import SignInWithGoogle from "../SignInWithGoogle/SignInWithGoogle";
 import axios from "axios";
-
-//TODO: Use react hookform and implement validation.
 
 const Register = () => {
   const { registerUser, updateUser } = useAuth();
@@ -13,6 +11,8 @@ const Register = () => {
     formState: { errors },
     handleSubmit,
   } = useForm();
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const handleRegistration = (data) => {
     const { name, photo, email, password } = data;
@@ -45,6 +45,8 @@ const Register = () => {
             })
             .catch((error) => console.log("error from update user: ", error));
         });
+
+        navigate(location.state || "/");
       })
       .catch((error) => {
         console.log("error from register: ", error);
