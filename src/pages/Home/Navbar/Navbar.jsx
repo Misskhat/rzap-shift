@@ -62,6 +62,17 @@ const Navbar = () => {
           Pricing
         </li>
       </NavLink>
+      <NavLink
+        to={"/send-parcel"}
+        className={({ isActive }) =>
+          isActive ? "border-b text-green-500" : ""
+        }
+      >
+        <li className={"hover:bg-base-300 px-4 py-2 font-semibold rounded"}>
+          {" "}
+          Send Parcels
+        </li>
+      </NavLink>
 
       <NavLink
         to={"/be-a-rider"}

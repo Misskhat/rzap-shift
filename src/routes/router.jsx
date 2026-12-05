@@ -10,6 +10,7 @@ import AuthLayout from "../layouts/AuthLayout";
 import Login from "../pages/Auth/Login/Login";
 import Register from "../pages/Auth/Register/Register";
 import PrivateRouter from "./PrivateRouter";
+import SendParcel from "../pages/SendParcels/SendParcel";
 
 export const router = createBrowserRouter([
   {
@@ -34,7 +35,19 @@ export const router = createBrowserRouter([
       },
       {
         path: "pricing",
-        element: <Pricing />,
+        element: (
+          <PrivateRouter>
+            <Pricing />
+          </PrivateRouter>
+        ),
+      },
+      {
+        path: "send-parcel",
+        element: (
+          <PrivateRouter>
+            <SendParcel></SendParcel>
+          </PrivateRouter>
+        ),
       },
       {
         path: "be-a-rider",
